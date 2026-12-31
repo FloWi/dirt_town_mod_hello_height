@@ -23,8 +23,10 @@ The loaders are made by players, not by the game's developer. Native mods are no
 
 Get the zip for your platform from the [releases](https://github.com/FloWi/dirt_town_mod_hello_height/releases):
 
-- `hello_height-<version>-macos-arm64.zip`
-- `hello_height-<version>-windows-x64.zip`
+- `hello_height-<version>-dt-<game build>-macos-arm64.zip`
+- `hello_height-<version>-dt-<game build>-windows-x64.zip`
+
+The game build is the ID in the game's main menu, such as `8bc760ee0dcf`. If a release supports several builds, its name has the newest one and the release notes list them all.
 
 Or with the [GitHub CLI](https://cli.github.com), which gets the newest release and its checksums:
 
@@ -124,13 +126,13 @@ scripts/test.sh             # loads the built mod in a stand-in for the loader a
 
 The result is in `dist/<platform>/hello_height`. The test on Windows needs `clang`.
 
-After a game update, `ground()` has probably moved. Add its new address to [`src/ground.rs`](src/ground.rs).
+After a game update, `ground()` has probably moved. Add its new address at the top of the table in [`src/ground.rs`](src/ground.rs). The download names follow from there.
 
 ## Releases
 
 The version follows [SemVer](https://semver.org): patch for fixes and added game builds, minor for new features, major for changes that break existing setups.
 
 1. Set the new version in `Cargo.toml` and `mod.toml`, run `cargo check` to update `Cargo.lock`, and commit.
-2. If the supported game builds changed, update this README and the release text in `.github/workflows/build.yml`.
+2. If the supported game builds changed, update the table at the top of this README. The download names and release notes update themselves.
 3. Tag the commit and push both, for example `git tag v0.1.0` and `git push origin main v0.1.0`.
 4. The workflow builds, tests and creates a **draft** release. Check it and publish it on GitHub.

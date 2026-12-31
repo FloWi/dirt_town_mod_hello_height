@@ -14,7 +14,8 @@ struct Address {
     starts_with: &'static [u8],
 }
 
-// Steam build 27535554 (Dirt Town 0.2.0). After a game update, add a row for the new build.
+// 8bc760ee0dcf is Steam build 27535554 (Dirt Town 0.2.0). After a game update, add a row for the new build
+// at the top: scripts/game-builds.sh reads these tables, and the first build ends up in the download's name.
 #[cfg(all(target_os = "macos", target_arch = "aarch64"))]
 const KNOWN: &[Address] = &[Address {
     game_id: "8bc760ee0dcf", // the Mac loader reports this only for UUID CF5E3BC2-...

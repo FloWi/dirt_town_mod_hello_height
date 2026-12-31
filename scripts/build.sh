@@ -22,7 +22,7 @@ Version:    $version
 Commit:     $(commit)
 Target:     $4
 Rust:       $(rustc --version)
-Game build: $(sed -n 's/^ *game_id: "\([0-9a-f]*\)".*/\1/p' src/ground.rs | sort -u | paste -sd ' ' -)
+Game build: $(scripts/game-builds.sh "$1" | paste -sd ' ' -)
 Loader API: MLApi $(sed -n 's/^pub const API_VERSION: c_int = \([0-9]*\);$/\1/p' src/api.rs) or newer
 END
     echo "built $out/$3"
