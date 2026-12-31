@@ -1,0 +1,14 @@
+name = "Hello Height"
+version = "0.1"
+author = "Florian"
+description = "Press Ctrl+H on a site: a note says how high you are and where."
+loader = "2.0"
+enabled = true
+# Keep the .dll name on both platforms: the Mac loader maps it to hello_height.dylib.
+needs = ["hello_height.dll"]
+events = ["tick"]
+
+[[setting]]
+name = "say hello"
+default = "Ctrl+H"
+help = "Shows your height and position."

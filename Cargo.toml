@@ -1,0 +1,15 @@
+[package]
+name = "hello_height"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+# Rust's own strip step misaligns the Mac library, and macOS then refuses to load it (rustc 1.95, macOS 27).
+strip = "none"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"

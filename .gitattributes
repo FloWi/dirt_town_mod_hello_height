@@ -1,0 +1,2 @@
+# Bash on the Windows runner cannot read scripts with CRLF line endings.
+* text=auto eol=lf
