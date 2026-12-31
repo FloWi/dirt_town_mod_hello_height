@@ -47,6 +47,14 @@ In PowerShell on Windows, compare the result with the line in `SHA256SUMS`:
 Get-FileHash *.zip
 ```
 
+Releases from 0.1.2 on also have a [build attestation](https://docs.github.com/en/actions/concepts/security/artifact-attestations): a signed record that this repository's workflow built the zip, and from which commit. It works for a copy from anywhere, not only from the release page. To check it, put the name of your zip into this command:
+
+```sh
+gh attestation verify NAME.zip -R FloWi/dirt_town_mod_hello_height
+```
+
+It shows where the file came from, not that the code is safe.
+
 If there is no release yet, or you want the newest state of `main`, use the **Artifacts** of a [workflow run](https://github.com/FloWi/dirt_town_mod_hello_height/actions/workflows/build.yml). They need a GitHub login and expire after 90 days.
 
 Unzip it. You get a folder called `hello_height`. Its `BUILD.txt` says exactly what it was built from.
@@ -135,7 +143,7 @@ The version follows [SemVer](https://semver.org): patch for fixes and added game
 1. Set the new version in `Cargo.toml` and `mod.toml`, run `cargo check` to update `Cargo.lock`, and commit.
 2. If the supported game builds changed, update the table at the top of this README. Once Windows is tested in the game, update that row and remove the note in `.github/workflows/build.yml`. The download names and release notes update themselves.
 3. Tag the commit and push both, for example `git tag v0.1.0` and `git push origin main v0.1.0`.
-4. The workflow builds, tests and creates a **draft** release. Check it and publish it on GitHub.
+4. The workflow builds, tests, attests the zips and creates a **draft** release. Check it and publish it on GitHub.
 
 ## Licence
 
