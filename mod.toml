@@ -1,5 +1,5 @@
 name = "Hello Height"
-version = "0.1.1"
+version = "0.1.2"
 author = "Florian"
 description = "Press Ctrl+H on a site: a note says how high you are and where."
 loader = "2.0"
