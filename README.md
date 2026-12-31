@@ -21,18 +21,33 @@ The loaders are made by players, not by the game's developer. Native mods are no
 
 ## Download
 
-<!-- download:start -->
-Each [workflow run](https://github.com/FloWi/dirt_town_mod_hello_height/actions/workflows/build.yml) on `main` has a download for each platform under **Artifacts**. You need to be signed in to GitHub, and the downloads expire after 90 days.
+Get the zip for your platform from the [releases](https://github.com/FloWi/dirt_town_mod_hello_height/releases):
 
-With the [GitHub CLI](https://cli.github.com), take the run's number from its address and choose your platform:
+- `hello_height-<version>-macos-arm64.zip`
+- `hello_height-<version>-windows-x64.zip`
+
+Or with the [GitHub CLI](https://cli.github.com), which gets the newest release and its checksums:
 
 ```sh
-gh run download RUN_NUMBER -R FloWi/dirt_town_mod_hello_height -n hello_height-macos-arm64
-gh run download RUN_NUMBER -R FloWi/dirt_town_mod_hello_height -n hello_height-windows-x64
+gh release download -R FloWi/dirt_town_mod_hello_height -p '*macos-arm64.zip' -p SHA256SUMS
+gh release download -R FloWi/dirt_town_mod_hello_height -p '*windows-x64.zip' -p SHA256SUMS
 ```
-<!-- download:end -->
 
-You get a folder called `hello_height`.
+To check that the download is complete, on a Mac:
+
+```sh
+shasum -a 256 --ignore-missing -c SHA256SUMS
+```
+
+In PowerShell on Windows, compare the result with the line in `SHA256SUMS`:
+
+```powershell
+Get-FileHash *.zip
+```
+
+If there is no release yet, or you want the newest state of `main`, use the **Artifacts** of a [workflow run](https://github.com/FloWi/dirt_town_mod_hello_height/actions/workflows/build.yml). They need a GitHub login and expire after 90 days.
+
+Unzip it. You get a folder called `hello_height`. Its `BUILD.txt` says exactly what it was built from.
 
 **On a Mac, prefer the GitHub CLI.** The mod is not notarized by Apple, so macOS blocks it when it was downloaded with a browser. Files downloaded with the CLI are not marked for that check. That also means Apple has not checked them, so only do this if you trust this repository.
 
@@ -110,3 +125,12 @@ scripts/test.sh             # loads the built mod in a stand-in for the loader a
 The result is in `dist/<platform>/hello_height`. The test on Windows needs `clang`.
 
 After a game update, `ground()` has probably moved. Add its new address to [`src/ground.rs`](src/ground.rs).
+
+## Releases
+
+The version follows [SemVer](https://semver.org): patch for fixes and added game builds, minor for new features, major for changes that break existing setups.
+
+1. Set the new version in `Cargo.toml` and `mod.toml`, run `cargo check` to update `Cargo.lock`, and commit.
+2. If the supported game builds changed, update this README and the release text in `.github/workflows/build.yml`.
+3. Tag the commit and push both, for example `git tag v0.1.0` and `git push origin main v0.1.0`.
+4. The workflow builds, tests and creates a **draft** release. Check it and publish it on GitHub.

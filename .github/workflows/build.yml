@@ -1,8 +1,10 @@
 name: Build
 
+# A tag like v0.1.0 also creates a draft release. Review and publish it on GitHub.
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
 
@@ -36,6 +38,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Check the version
+        env:
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: scripts/version.sh ${TAG:+"$TAG"}
       - name: Install Rust
         run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component clippy --target ${{ matrix.target }}
       - name: Lint
@@ -51,3 +57,41 @@ jobs:
           name: hello_height-${{ matrix.dist }}
           path: dist/${{ matrix.dist }}/
           if-no-files-found: error
+
+  release:
+    name: draft release
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write # to create the release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: hello_height-macos-arm64
+          path: dist/macos-arm64
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: hello_height-windows-x64
+          path: dist/windows-x64
+      - name: Pack
+        run: scripts/package.sh
+      - name: Create the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          {
+            echo "For Dirt Town 0.2.0, build \`8bc760ee0dcf\` (Steam 27535554)."
+            echo "See the [README](https://github.com/$GH_REPO/blob/$TAG/README.md) for how to install it."
+            echo
+            echo '```text'
+            grep -v '^Target:' dist/macos-arm64/hello_height/BUILD.txt
+            echo '```'
+          } > notes.md
+          gh release create "$TAG" dist/release/* --draft --verify-tag --title "Hello Height ${TAG#v}" --notes-file notes.md
