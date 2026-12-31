@@ -101,6 +101,8 @@ jobs:
             echo "- Mac: \`$mac\`"
             echo "- Windows: \`$windows\`"
             echo
+            echo "The Windows version has not been tested in the game yet. Feedback is welcome."
+            echo
             echo "See the [README](https://github.com/$GH_REPO/blob/$TAG/README.md) for how to install it."
             echo
             echo '```text'

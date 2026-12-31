@@ -16,7 +16,7 @@ package() { # platform, built library, file name, Rust target
     rm -rf "$out"
     mkdir -p "$out"
     cp "$2" "$out/$3"
-    cp mod.toml "$out/"
+    cp mod.toml LICENSE "$out/"
     cat > "$out/BUILD.txt" <<END
 Version:    $version
 Commit:     $(commit)

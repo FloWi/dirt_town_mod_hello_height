@@ -133,6 +133,10 @@ After a game update, `ground()` has probably moved. Add its new address at the t
 The version follows [SemVer](https://semver.org): patch for fixes and added game builds, minor for new features, major for changes that break existing setups.
 
 1. Set the new version in `Cargo.toml` and `mod.toml`, run `cargo check` to update `Cargo.lock`, and commit.
-2. If the supported game builds changed, update the table at the top of this README. The download names and release notes update themselves.
+2. If the supported game builds changed, update the table at the top of this README. Once Windows is tested in the game, update that row and remove the note in `.github/workflows/build.yml`. The download names and release notes update themselves.
 3. Tag the commit and push both, for example `git tag v0.1.0` and `git push origin main v0.1.0`.
 4. The workflow builds, tests and creates a **draft** release. Check it and publish it on GitHub.
+
+## Licence
+
+[MIT](LICENSE). The loader interface in `src/api.rs` and `tests/fake_loader.c` follows `sdk/modloader.h` from [DirtTownModLoader](https://github.com/veilednet/DirtTownModLoader), also MIT.
